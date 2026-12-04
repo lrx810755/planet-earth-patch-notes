@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 
 # The one-line patch note: 139 characters, within the 1-180 character limit.
+# Verified run: entry.txt is exactly 139 bytes, no trailing newline.
 LINE = 'v2.0: Fixed the bug where it rained hardest the day you washed the car. Known issue: it now rains hardest the day you forget your umbrella.'
 
 
