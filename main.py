@@ -1,21 +1,22 @@
-"""make.fun entry: Planet Earth v2.0 Patch Notes.
+"""Planet Earth v2.0 patch notes — a one-line changelog entry.
 
-Writes the entry line to entry.txt.
+The program writes the entry line to entry.txt with no trailing newline.
 """
 
 import os
 from pathlib import Path
 
-# The one-line patch note: 139 characters, within the 1-180 character limit.
-# Verified run: entry.txt is exactly 139 bytes, no trailing newline.
-LINE = 'v2.0: Fixed the bug where it rained hardest the day you washed the car. Known issue: it now rains hardest the day you forget your umbrella.'
+ENTRY = "v2.0: Fixed the bug where it rained hardest the day you washed the car. Known issue: it now rains hardest the day you forget your umbrella."
+# 139 characters; the brief allows 1-180.
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+def write_entry() -> Path:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
